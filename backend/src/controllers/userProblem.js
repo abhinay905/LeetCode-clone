@@ -2,7 +2,7 @@
 // day4
 const { executeCode } = require('../utils/problemUtility');
 // Assuming you have your Mongoose model imported here:
-const Problem = require('../models/problem'); 
+const Problem = require('../models/Problem'); 
 
 const createProblem = async (req, res) => {
     const { 
@@ -153,7 +153,9 @@ const getProblemById = async (req,res) => {
             return res.status(404).send("Problem is missing");
         }
 
-        const getProblem = await Problem.findById(id);
+
+        // using .select we can choose which data to give to the user
+        const getProblem = await Problem.findById(id).select('_id title description difficulty tags visibleTestCases startCode referenceSolution ');
 
         if(!getProblem){
             return res.status(404).send("Problem is missing");
@@ -169,7 +171,7 @@ const getProblemById = async (req,res) => {
 const getAllProblem = async (req,res) => {
     try{
 
-        const getProblem = await Problem.find({});
+        const getProblem = await Problem.find({}).select('_id title difficulty tags');
 
         if(getProblem.length == 0){
             return res.status(404).send("Problem is missing");
@@ -183,4 +185,4 @@ const getAllProblem = async (req,res) => {
 }
 
 
-module.exports = { createProblem, updateProblem, deleteProblem, getProblemById, getAllProblem };
+module.exports = { createProblem, updateProblem, deleteProblem, getProblemById, getAllProblem }; 

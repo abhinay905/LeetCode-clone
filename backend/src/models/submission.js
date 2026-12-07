@@ -21,7 +21,7 @@ const submissionSchema = new Schema({
     language: {
         type: String,
         required: true,
-        enum: ['javascript', 'python', 'cpp', 'java', 'c', 'typescript']
+        enum: ['javascript', 'python', 'cpp', 'java', 'c','c++', 'typescript']
     },
     status: {
         type: String,
@@ -50,3 +50,7 @@ const submissionSchema = new Schema({
     }
 }, { timestamps: true} 
 );
+
+const Submission = mongoose.model('submission', submissionSchema);
+
+module.exports =  Submission;

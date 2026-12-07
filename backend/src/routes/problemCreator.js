@@ -11,10 +11,10 @@ const userMiddleware = require("../middleware/userMiddleware")
 
 
 problemRouter.post("/create",adminMiddleware, createProblem);
-problemRouter.patch("/update:id",adminMiddleware, updateProblem);
-problemRouter.delete("/delete:id",adminMiddleware, deleteProblem);
+problemRouter.put("/update/:id",adminMiddleware, updateProblem);
+problemRouter.delete("/delete/:id",adminMiddleware, deleteProblem);
 
-problemRouter.get("/ProblemById:id",userMiddleware,getProblemById);
+problemRouter.get("/ProblemById/:id",userMiddleware,getProblemById);
 problemRouter.get("/getAllProblem",userMiddleware,getAllProblem);
 // problemRouter.get("/ProblemSolvedByUser",userMiddleware,solvedAllProblembyUser);
 
